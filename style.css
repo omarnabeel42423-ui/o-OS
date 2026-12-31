@@ -189,3 +189,20 @@ textarea {
 .dock-btn:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-2px); }
 .win-logo { background: linear-gradient(135deg, #38bdf8, #3b82f6); font-size: 16px; font-weight: bold; }
 .divider { width: 1px; height: 24px; background: rgba(255, 255, 255, 0.15); margin: 0 4px; }
+@media (max-width: 768px) {
+  .widgets { display: none; }
+  .desktop {
+    width: 100%; height: auto; flex-direction: row; flex-wrap: wrap;
+    justify-content: flex-start; padding-top: 56px; gap: 8px;
+  }
+  .window {
+    top: 52px !important; left: 8px !important;
+    width: calc(100vw - 16px) !important; height: calc(100vh - 130px) !important;
+  }
+  .start-menu {
+    width: calc(100vw - 24px); bottom: 74px;
+  }
+  .taskbar {
+    width: calc(100vw - 20px); justify-content: space-around; padding: 0 6px;
+  }
+}
