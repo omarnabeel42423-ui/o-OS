@@ -206,3 +206,8 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 renderFiles();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
