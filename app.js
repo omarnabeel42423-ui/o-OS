@@ -81,6 +81,13 @@ function filterApps(query) {
 }
 
 function loadUrl(url) {
+  if (url.includes('https://youtube.com')) {
+    const videoId = url.split('v=')[1].split('&')[0];
+    url = 'https://youtube-nocookie.com' + videoId;
+  } else if (url.includes('youtu.be/')) {
+    const videoId = url.split('youtu.be/')[1].split('?')[0];
+    url = 'https://youtube-nocookie.com' + videoId;
+  }
   document.getElementById('urlInput').value = url;
   document.getElementById('chromiumFrame').src = url;
 }
@@ -88,7 +95,7 @@ function loadUrl(url) {
 function navigateChromium() {
   let val = document.getElementById('urlInput').value.trim();
   if (!val) return;
-  if (!val.startsWith('http://') && !val.startsWith('https://')) {
+  if (!val.startsWith('http://') && !val.startsWith('https://') && !val.endsWith('.html')) {
     if (val.includes('.') && !val.includes(' ')) {
       val = 'https://' + val;
     } else {
@@ -157,18 +164,30 @@ function startDrag(e, id) {
   const win = document.getElementById(id);
   if (win.classList.contains('maximized')) return;
   win.style.zIndex = ++zIndexCounter;
-  let shiftX = e.clientX - win.getBoundingClientRect().left;
-  let shiftY = e.clientY - win.getBoundingClientRect().top;
-  function moveAt(pageX, pageY) {
-    win.style.left = pageX - shiftX + 'px';
-    win.style.top = pageY - shiftY + 'px';
+
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  let shiftX = clientX - win.getBoundingClientRect().left;
+  let shiftY = clientY - win.getBoundingClientRect().top;
+
+  function onMove(event) {
+    const moveX = event.touches ? event.touches[0].clientX : event.clientX;
+    const moveY = event.touches ? event.touches[0].clientY : event.clientY;
+    win.style.left = Math.max(0, moveX - shiftX) + 'px';
+    win.style.top = Math.max(44, moveY - shiftY) + 'px';
   }
-  function onMouseMove(event) { moveAt(event.pageX, event.pageY); }
-  document.addEventListener('mousemove', onMouseMove);
-  document.onmouseup = function() {
-    document.removeEventListener('mousemove', onMouseMove);
-    document.onmouseup = null;
-  };
+
+  function onEnd() {
+    document.removeEventListener('mousemove', onMove);
+    document.removeEventListener('touchmove', onMove);
+    document.removeEventListener('mouseup', onEnd);
+    document.removeEventListener('touchend', onEnd);
+  }
+
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('touchmove', onMove, { passive: false });
+  document.addEventListener('mouseup', onEnd);
+  document.addEventListener('touchend', onEnd);
 }
 
 function press(val) { document.getElementById('calcDisplay').value += val; }
