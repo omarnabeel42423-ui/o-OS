@@ -62,6 +62,7 @@ function lockOS() { document.getElementById('lockScreen').classList.remove('unlo
 
 function openApp(id) {
   const win = document.getElementById(id);
+  if (!win) return;
   win.style.display = 'flex';
   win.style.zIndex = ++zIndexCounter;
 }
@@ -255,7 +256,7 @@ function startDrag(e, id) {
   }
 
   document.addEventListener('mousemove', onMove);
-  document.addEventListener('touchmove', onMove, { passive: false });
+document.addEventListener('touchmove', onMove, { passive: false });
 document.addEventListener('mouseup', onEnd);
 document.addEventListener('touchend', onEnd);
 }
