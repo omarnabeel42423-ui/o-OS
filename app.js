@@ -278,3 +278,75 @@ window.addEventListener('load', () => {
 navigator.serviceWorker.register('./sw.js');
 });
 }
+// --- SNAKE GAME ENGINE ---
+let snakeLoop = null;
+let snake = [{ x: 6, y: 6 }];
+let food = { x: 10, y: 10 };
+let dir = { x: 1, y: 0 };
+let nextDir = { x: 1, y: 0 };
+let score = 0;
+
+function setSnakeDir(dx, dy) {
+  if (dx === -dir.x && dy === -dir.y) return;
+  nextDir = { x: dx, y: dy };
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('snake').style.display !== 'flex') return;
+  if (e.key === 'ArrowUp' || e.key === 'w') setSnakeDir(0, -1);
+  if (e.key === 'ArrowDown' || e.key === 's') setSnakeDir(0, 1);
+  if (e.key === 'ArrowLeft' || e.key === 'a') setSnakeDir(-1, 0);
+  if (e.key === 'ArrowRight' || e.key === 'd') setSnakeDir(1, 0);
+});
+
+function startSnake() {
+  clearInterval(snakeLoop);
+  snake = [{ x: 6, y: 6 }];
+  dir = { x: 1, y: 0 };
+  nextDir = { x: 1, y: 0 };
+  score = 0;
+  document.getElementById('snakeScore').innerText = score;
+  placeFood();
+  snakeLoop = setInterval(tickSnake, 130);
+}
+
+function placeFood() {
+  food = { x: Math.floor(Math.random() * 13), y: Math.floor(Math.random() * 13) };
+}
+
+function tickSnake() {
+  if (document.getElementById('snake').style.display !== 'flex') {
+    clearInterval(snakeLoop);
+    return;
+  }
+  dir = nextDir;
+  const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+  if (head.x < 0 || head.x >= 13 || head.y < 0 || head.y >= 13 || snake.some(s => s.x === head.x && s.y === head.y)) {
+    clearInterval(snakeLoop);
+    alert('Game Over! Final Score: ' + score);
+    return;
+  }
+
+  snake.unshift(head);
+  if (head.x === food.x && head.y === food.y) {
+    score += 10;
+    document.getElementById('snakeScore').innerText = score;
+    placeFood();
+  } else {
+    snake.pop();
+  }
+
+  const canvas = document.getElementById('snakeCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#020617';
+  ctx.fillRect(0, 0, 260, 260);
+
+  ctx.fillStyle = '#f43f5e';
+  ctx.fillRect(food.x * 20 + 2, food.y * 20 + 2, 16, 16);
+
+  snake.forEach((part, i) => {
+    ctx.fillStyle = i === 0 ? '#4ade80' : '#22c55e';
+    ctx.fillRect(part.x * 20 + 1, part.y * 20 + 1, 18, 18);
+  });
+}
