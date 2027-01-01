@@ -47,7 +47,6 @@
     <div class="icon" onclick="openApp('snake'); startSnake()"><span>🐍</span><p>Snake</p></div>
   </div>
 
-  <!-- Chromium Window -->
   <div class="window" id="chromium" style="top: 55px; left: 120px; width: 640px; height: 430px;">
     <div class="title-bar" onmousedown="startDrag(event, 'chromium')" ontouchstart="startDrag(event, 'chromium')">
       <span>🌐 Chromium Web Browser</span>
@@ -73,7 +72,6 @@
     </div>
   </div>
 
-  <!-- File Explorer -->
   <div class="window" id="files" style="top: 85px; left: 170px;">
     <div class="title-bar" onmousedown="startDrag(event, 'files')" ontouchstart="startDrag(event, 'files')">
       <span>📁 File Explorer</span>
@@ -88,8 +86,6 @@
       <div class="file-list" id="fileList"></div>
     </div>
   </div>
-
-  <!-- Terminal -->
   <div class="window" id="terminal" style="top: 105px; left: 210px;">
     <div class="title-bar" onmousedown="startDrag(event, 'terminal')" ontouchstart="startDrag(event, 'terminal')">
       <span>💻 o-OS Terminal</span>
@@ -108,7 +104,6 @@
     </div>
   </div>
 
-  <!-- Notepad -->
   <div class="window" id="notepad" style="top: 125px; left: 250px;">
     <div class="title-bar" onmousedown="startDrag(event, 'notepad')" ontouchstart="startDrag(event, 'notepad')">
       <span id="notepadTitle">📝 Notepad</span>
@@ -122,7 +117,6 @@
     <div class="window-body"><textarea id="notepadArea" placeholder="Type notes here..."></textarea></div>
   </div>
 
-  <!-- Calculator -->
   <div class="window" id="calc" style="top: 90px; left: 320px; width: 290px; height: 370px;">
     <div class="title-bar" onmousedown="startDrag(event, 'calc')" ontouchstart="startDrag(event, 'calc')">
       <span>🧮 Calculator</span>
@@ -146,7 +140,6 @@
     </div>
   </div>
 
-  <!-- Wallpapers -->
   <div class="window" id="settings" style="top: 140px; left: 290px; width: 340px; height: 240px;">
     <div class="title-bar" onmousedown="startDrag(event, 'settings')" ontouchstart="startDrag(event, 'settings')">
       <span>🎨 Personalization</span>
@@ -159,7 +152,6 @@
     </div>
   </div>
 
-  <!-- Snake Game -->
   <div class="window" id="snake" style="top: 80px; left: 260px; width: 320px; height: 420px;">
     <div class="title-bar" onmousedown="startDrag(event, 'snake')" ontouchstart="startDrag(event, 'snake')">
       <span>🐍 Snake (Score: <b id="snakeScore">0</b>)</span>
@@ -180,10 +172,40 @@
     </div>
   </div>
 
-  <!-- Right-Click Menu -->
   <div class="context-menu" id="contextMenu">
     <div class="ctx-item" onclick="openApp('chromium')">🌐 Open Chromium</div>
     <div class="ctx-item" onclick="createNewFile()">📄 New Text File</div>
     <div class="ctx-item" onclick="openApp('terminal')">💻 Open Terminal</div>
     <div class="ctx-item" onclick="openApp('snake'); startSnake()">🐍 Play Snake</div>
     <div class="ctx-item" onclick="openApp('settings')">🎨 Change Wallpaper</div>
+    <div class="ctx-item" onclick="lockOS()">🔒 Lock o-OS</div>
+  </div>
+
+  <div class="start-menu" id="startMenu">
+    <input type="text" class="start-search" placeholder="Search apps..." oninput="filterApps(this.value)">
+    <div class="pinned-grid">
+      <div class="start-item" onclick="openApp('chromium'); toggleStart()"><span>🌐</span>Chromium</div>
+      <div class="start-item" onclick="openApp('files'); toggleStart()"><span>📁</span>Files</div>
+      <div class="start-item" onclick="openApp('terminal'); toggleStart()"><span>💻</span>Terminal</div>
+      <div class="start-item" onclick="openApp('notepad'); toggleStart()"><span>📝</span>Notepad</div>
+      <div class="start-item" onclick="openApp('calc'); toggleStart()"><span>🧮</span>Calculator</div>
+      <div class="start-item" onclick="openApp('settings'); toggleStart()"><span>🎨</span>Wallpapers</div>
+      <div class="start-item" onclick="openApp('snake'); startSnake(); toggleStart()"><span>🐍</span>Snake</div>
+    </div>
+  </div>
+
+  <div class="taskbar">
+    <button class="dock-btn win-logo" onclick="toggleStart()">⊞</button>
+    <div class="divider"></div>
+    <button class="dock-btn" onclick="openApp('chromium')" title="Chromium">🌐</button>
+    <button class="dock-btn" onclick="openApp('files')" title="Files">📁</button>
+    <button class="dock-btn" onclick="openApp('terminal')" title="Terminal">💻</button>
+    <button class="dock-btn" onclick="openApp('notepad')" title="Notepad">📝</button>
+    <button class="dock-btn" onclick="openApp('calc')" title="Calculator">🧮</button>
+    <button class="dock-btn" onclick="openApp('settings')" title="Wallpapers">🎨</button>
+    <button class="dock-btn" onclick="openApp('snake'); startSnake()" title="Snake">🐍</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
