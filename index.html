@@ -38,6 +38,7 @@
   </div>
 
   <div class="desktop">
+    <div class="icon" onclick="openApp('pb3'); launchPB3()"><span>🏎️</span><p>Payback 3</p></div>
     <div class="icon" onclick="openApp('chromium')"><span>🌐</span><p>Chromium</p></div>
     <div class="icon" onclick="openApp('files')"><span>📁</span><p>Files</p></div>
     <div class="icon" onclick="openApp('terminal')"><span>💻</span><p>Terminal</p></div>
@@ -86,6 +87,7 @@
       <div class="file-list" id="fileList"></div>
     </div>
   </div>
+  <div class="window" id="terminal" style="top: 105px; left: 210px;">
   <div class="window" id="terminal" style="top: 105px; left: 210px;">
     <div class="title-bar" onmousedown="startDrag(event, 'terminal')" ontouchstart="startDrag(event, 'terminal')">
       <span>💻 o-OS Terminal</span>
@@ -172,7 +174,24 @@
     </div>
   </div>
 
+  <div class="window" id="pb3" style="top: 60px; left: 140px; width: 680px; height: 450px;">
+    <div class="title-bar" onmousedown="startDrag(event, 'pb3')" ontouchstart="startDrag(event, 'pb3')">
+      <span>🏎️ Payback 3 (Cloud Gaming)</span>
+      <div class="win-controls">
+        <button class="go-btn" style="padding:2px 8px;" onclick="window.open('https://web.cloudmoonapp.com/game/net.apex_designs.pb3/', '_blank')">↗ Full Tab</button>
+        <button class="win-btn" onclick="minimizeApp('pb3')">—</button>
+        <button class="win-btn" onclick="maximizeApp('pb3')">□</button>
+        <button class="win-btn close" onclick="closeApp('pb3')">✕</button>
+      </div>
+    </div>
+    <div class="window-body">
+      <div style="font-size:11px; color:#94a3b8; padding:2px 4px;">If the screen stays blank inside the window, click <b>↗ Full Tab</b> above.</div>
+      <iframe class="browser-frame" id="pb3Frame" allow="fullscreen; autoplay; gamepad"></iframe>
+    </div>
+  </div>
+
   <div class="context-menu" id="contextMenu">
+    <div class="ctx-item" onclick="openApp('pb3'); launchPB3()">🏎️ Play Payback 3</div>
     <div class="ctx-item" onclick="openApp('chromium')">🌐 Open Chromium</div>
     <div class="ctx-item" onclick="createNewFile()">📄 New Text File</div>
     <div class="ctx-item" onclick="openApp('terminal')">💻 Open Terminal</div>
@@ -184,6 +203,7 @@
   <div class="start-menu" id="startMenu">
     <input type="text" class="start-search" placeholder="Search apps..." oninput="filterApps(this.value)">
     <div class="pinned-grid">
+      <div class="start-item" onclick="openApp('pb3'); launchPB3(); toggleStart()"><span>🏎️</span>Payback 3</div>
       <div class="start-item" onclick="openApp('chromium'); toggleStart()"><span>🌐</span>Chromium</div>
       <div class="start-item" onclick="openApp('files'); toggleStart()"><span>📁</span>Files</div>
       <div class="start-item" onclick="openApp('terminal'); toggleStart()"><span>💻</span>Terminal</div>
@@ -197,6 +217,7 @@
   <div class="taskbar">
     <button class="dock-btn win-logo" onclick="toggleStart()">⊞</button>
     <div class="divider"></div>
+    <button class="dock-btn" onclick="openApp('pb3'); launchPB3()" title="Payback 3">🏎️</button>
     <button class="dock-btn" onclick="openApp('chromium')" title="Chromium">🌐</button>
     <button class="dock-btn" onclick="openApp('files')" title="Files">📁</button>
     <button class="dock-btn" onclick="openApp('terminal')" title="Terminal">💻</button>
@@ -207,5 +228,8 @@
   </div>
 
   <script src="app.js"></script>
+</body>
+</html>
+
 </body>
 </html>
