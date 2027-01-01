@@ -237,3 +237,9 @@ function tickSnake() {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
 }
+function launchPB3() {
+  const frame = document.getElementById('pb3Frame');
+  if (frame && !frame.src) {
+    frame.src = 'https://web.cloudmoonapp.com/game/net.apex_designs.pb3/';
+  }
+}
