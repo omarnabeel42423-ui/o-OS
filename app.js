@@ -13,6 +13,7 @@ function saveFilesToStorage() {
 
 function renderFiles() {
   const list = document.getElementById('fileList');
+  if (!list) return;
   list.innerHTML = '';
   Object.keys(files).forEach(name => {
     const row = document.createElement('div');
@@ -57,8 +58,13 @@ function saveCurrentNote() {
   alert('Saved ' + currentEditingFile + '!');
 }
 
-function unlockOS() { document.getElementById('lockScreen').classList.add('unlocked'); }
-function lockOS() { document.getElementById('lockScreen').classList.remove('unlocked'); }
+function unlockOS() {
+  document.getElementById('lockScreen').classList.add('unlocked');
+}
+
+function lockOS() {
+  document.getElementById('lockScreen').classList.remove('unlocked');
+}
 
 function openApp(id) {
   const win = document.getElementById(id);
@@ -66,9 +72,18 @@ function openApp(id) {
   win.style.display = 'flex';
   win.style.zIndex = ++zIndexCounter;
 }
-function closeApp(id) { document.getElementById(id).style.display = 'none'; }
-function minimizeApp(id) { document.getElementById(id).style.display = 'none'; }
-function maximizeApp(id) { document.getElementById(id).classList.toggle('maximized'); }
+
+function closeApp(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+function minimizeApp(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+function maximizeApp(id) {
+  document.getElementById(id).classList.toggle('maximized');
+}
 
 function toggleStart() {
   const menu = document.getElementById('startMenu');
@@ -260,11 +275,18 @@ document.addEventListener('touchmove', onMove, { passive: false });
 document.addEventListener('mouseup', onEnd);
 document.addEventListener('touchend', onEnd);
 }
-function press(val) { document.getElementById('calcDisplay').value += val; }
-function clearCalc() { document.getElementById('calcDisplay').value = ''; }
+function press(val) {
+document.getElementById('calcDisplay').value += val;
+}
+function clearCalc() {
+document.getElementById('calcDisplay').value = '';
+}
 function calculate() {
-try { document.getElementById('calcDisplay').value = eval(document.getElementById('calcDisplay').value); }
-catch { document.getElementById('calcDisplay').value = 'Error'; }
+try {
+document.getElementById('calcDisplay').value = eval(document.getElementById('calcDisplay').value);
+} catch {
+document.getElementById('calcDisplay').value = 'Error';
+}
 }
 function updateClock() {
 const now = new Date();
