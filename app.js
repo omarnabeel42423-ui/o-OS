@@ -109,26 +109,94 @@ function handleTerminal(e) {
   if (e.key !== 'Enter') return;
   const input = document.getElementById('termInput');
   const out = document.getElementById('termOut');
-  const cmd = input.value.trim();
-  out.innerHTML += `<span style="color:#38bdf8;">omar@o-OS:~$</span> ${cmd}<br>`;
-  input.value = '';
+  const raw = input.value.trim();
+  const args = raw.split(' ');
+  const cmd = args[0].toLowerCase();
 
-  const lower = cmd.toLowerCase();
-  if (lower === 'help') {
-    out.innerHTML += 'Commands: <b>help</b>, <b>date</b>, <b>ls</b>, <b>chromium</b>, <b>theme bloom|sunset|emerald</b>, <b>clear</b><br>';
-  } else if (lower === 'date') {
+  out.innerHTML += `<span style="color:#38bdf8;">omar@o-OS:~$</span> ${raw}<br>`;
+  input.value = '';
+  if (!cmd) return;
+
+  if (cmd === 'help') {
+    out.innerHTML += `Commands:<br>
+      <b>help</b> - Show commands<br>
+      <b>about</b> - System info<br>
+      <b>whoami</b> - Current user<br>
+      <b>date</b> - Date & time<br>
+      <b>ls</b> - List saved files<br>
+      <b>cat [file]</b> - Read a file<br>
+      <b>touch [file]</b> - Create empty file<br>
+      <b>rm [file]</b> - Delete a file<br>
+      <b>open [app]</b> - Open chromium, files, notepad, calc, settings<br>
+      <b>theme [name]</b> - Set bloom, sunset, or emerald<br>
+      <b>calc [math]</b> - Quick math (e.g. calc 12*8)<br>
+      <b>echo [text]</b> - Print text<br>
+      <b>lock</b> - Lock screen<br>
+      <b>clear</b> - Clear terminal<br>`;
+  } else if (cmd === 'about') {
+    out.innerHTML += 'o-OS 12 (Web Build) | User: Omar | Storage: LocalStorage<br>';
+  } else if (cmd === 'whoami') {
+    out.innerHTML += 'omar (o-OS Administrator)<br>';
+  } else if (cmd === 'date') {
     out.innerHTML += new Date().toString() + '<br>';
-  } else if (lower === 'ls') {
-    out.innerHTML += Object.keys(files).join('  ') + '<br>';
-  } else if (lower === 'chromium') {
-    openApp('chromium');
-    out.innerHTML += 'Launching Chromium inside o-OS...<br>';
-  } else if (lower.startsWith('theme ')) {
-    setWallpaper(lower.split(' ')[1]);
-    out.innerHTML += 'Wallpaper updated.<br>';
-  } else if (lower === 'clear') {
+  } else if (cmd === 'ls') {
+    const names = Object.keys(files);
+    out.innerHTML += (names.length ? names.join('  ') : '(no files)') + '<br>';
+  } else if (cmd === 'cat') {
+    const target = args[1];
+    if (target && files[target] !== undefined) {
+      out.innerHTML += `<pre style="margin:4px 0; color:#cbd5e1; white-space:pre-wrap;">${files[target] || '(empty file)'}</pre>`;
+    } else {
+      out.innerHTML += 'Usage: cat [filename] (type <b>ls</b> to see files)<br>';
+    }
+  } else if (cmd === 'touch') {
+    const target = args[1];
+    if (!target) {
+      out.innerHTML += 'Usage: touch [filename]<br>';
+    } else {
+      files[target] = files[target] || '';
+      saveFilesToStorage();
+      out.innerHTML += `Created ${target}<br>`;
+    }
+  } else if (cmd === 'rm') {
+    const target = args[1];
+    if (target && files[target] !== undefined) {
+      deleteFile(target);
+      out.innerHTML += `Deleted ${target}<br>`;
+    } else {
+      out.innerHTML += 'Usage: rm [filename]<br>';
+    }
+  } else if (cmd === 'chromium' || cmd === 'open') {
+    const app = cmd === 'chromium' ? 'chromium' : args[1]?.toLowerCase();
+    if (['chromium', 'files', 'notepad', 'calc', 'settings', 'terminal'].includes(app)) {
+      openApp(app);
+      out.innerHTML += `Launching ${app}...<br>`;
+    } else {
+      out.innerHTML += 'Usage: open [chromium | files | notepad | calc | settings]<br>';
+    }
+  } else if (cmd === 'theme') {
+    const t = args[1]?.toLowerCase();
+    if (['bloom', 'sunset', 'emerald'].includes(t)) {
+      setWallpaper(t);
+      out.innerHTML += `Wallpaper changed to ${t}.<br>`;
+    } else {
+      out.innerHTML += 'Usage: theme [bloom | sunset | emerald]<br>';
+    }
+  } else if (cmd === 'calc') {
+    try {
+      const expr = args.slice(1).join('');
+      if (!expr || !/^[0-9+\-*/().\s]+$/.test(expr)) throw new Error();
+      out.innerHTML += `${expr} = ${Function('"use strict";return (' + expr + ')')()}<br>`;
+    } catch {
+      out.innerHTML += 'Usage: calc [math expression, e.g. calc 25*4]<br>';
+    }
+  } else if (cmd === 'echo') {
+    out.innerHTML += args.slice(1).join(' ') + '<br>';
+  } else if (cmd === 'lock') {
+    lockOS();
+  } else if (cmd === 'clear') {
     out.innerHTML = '';
-  } else if (cmd !== '') {
+  } else {
     out.innerHTML += `Command not found: ${cmd}. Type <b>help</b>.<br>`;
   }
   out.scrollTop = out.scrollHeight;
@@ -171,6 +239,7 @@ function startDrag(e, id) {
   let shiftY = clientY - win.getBoundingClientRect().top;
 
   function onMove(event) {
+    if (event.touches) event.preventDefault();
     const moveX = event.touches ? event.touches[0].clientX : event.clientX;
     const moveY = event.touches ? event.touches[0].clientY : event.clientY;
     win.style.left = Math.max(0, moveX - shiftX) + 'px';
@@ -189,25 +258,23 @@ function startDrag(e, id) {
   document.addEventListener('mouseup', onEnd);
   document.addEventListener('touchend', onEnd);
 }
-
 function press(val) { document.getElementById('calcDisplay').value += val; }
 function clearCalc() { document.getElementById('calcDisplay').value = ''; }
 function calculate() {
-  try { document.getElementById('calcDisplay').value = eval(document.getElementById('calcDisplay').value); }
-  catch { document.getElementById('calcDisplay').value = 'Error'; }
+try { document.getElementById('calcDisplay').value = eval(document.getElementById('calcDisplay').value); }
+catch { document.getElementById('calcDisplay').value = 'Error'; }
 }
-
 function updateClock() {
-  const now = new Date();
-  document.getElementById('clock').innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  document.getElementById('lockTime').innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
-  document.getElementById('lockDate').innerText = now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+const now = new Date();
+document.getElementById('clock').innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+document.getElementById('lockTime').innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+document.getElementById('lockDate').innerText = now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
 }
 updateClock();
 setInterval(updateClock, 1000);
 renderFiles();
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js');
-  });
+window.addEventListener('load', () => {
+navigator.serviceWorker.register('./sw.js');
+});
 }
