@@ -38,13 +38,13 @@
   </div>
 
   <div class="desktop">
-    <div class="icon" onclick="openApp('snake'); startSnake()"><span>🐍</span><p>Snake</p></div>
     <div class="icon" onclick="openApp('chromium')"><span>🌐</span><p>Chromium</p></div>
     <div class="icon" onclick="openApp('files')"><span>📁</span><p>Files</p></div>
     <div class="icon" onclick="openApp('terminal')"><span>💻</span><p>Terminal</p></div>
     <div class="icon" onclick="openApp('notepad')"><span>📝</span><p>Notepad</p></div>
     <div class="icon" onclick="openApp('calc')"><span>🧮</span><p>Calculator</p></div>
     <div class="icon" onclick="openApp('settings')"><span>🎨</span><p>Wallpapers</p></div>
+    <div class="icon" onclick="openApp('snake'); startSnake()"><span>🐍</span><p>Snake</p></div>
   </div>
 
   <!-- Chromium Window -->
@@ -159,40 +159,31 @@
     </div>
   </div>
 
+  <!-- Snake Game -->
+  <div class="window" id="snake" style="top: 80px; left: 260px; width: 320px; height: 420px;">
+    <div class="title-bar" onmousedown="startDrag(event, 'snake')" ontouchstart="startDrag(event, 'snake')">
+      <span>🐍 Snake (Score: <b id="snakeScore">0</b>)</span>
+      <div class="win-controls">
+        <button class="go-btn" style="padding:2px 8px;" onclick="startSnake()">Restart</button>
+        <button class="win-btn" onclick="minimizeApp('snake')">—</button>
+        <button class="win-btn close" onclick="closeApp('snake')">✕</button>
+      </div>
+    </div>
+    <div class="window-body" style="align-items:center; justify-content:center; gap:8px;">
+      <canvas id="snakeCanvas" width="260" height="260" style="background:#020617; border:1px solid #334155; border-radius:8px;"></canvas>
+      <div style="display:grid; grid-template-columns:repeat(3,44px); gap:4px; margin-top:4px;">
+        <div></div><button class="calc-btn" onclick="setSnakeDir(0,-1)">▲</button><div></div>
+        <button class="calc-btn" onclick="setSnakeDir(-1,0)">◀</button>
+        <button class="calc-btn" onclick="setSnakeDir(0,1)">▼</button>
+        <button class="calc-btn" onclick="setSnakeDir(1,0)">▶</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Right-Click Menu -->
   <div class="context-menu" id="contextMenu">
     <div class="ctx-item" onclick="openApp('chromium')">🌐 Open Chromium</div>
     <div class="ctx-item" onclick="createNewFile()">📄 New Text File</div>
     <div class="ctx-item" onclick="openApp('terminal')">💻 Open Terminal</div>
+    <div class="ctx-item" onclick="openApp('snake'); startSnake()">🐍 Play Snake</div>
     <div class="ctx-item" onclick="openApp('settings')">🎨 Change Wallpaper</div>
-    <div class="ctx-item" onclick="lockOS()">🔒 Lock o-OS</div>
-  </div>
-
-  <!-- Start Menu -->
-  <div class="start-menu" id="startMenu">
-    <input type="text" class="start-search" placeholder="Search apps..." oninput="filterApps(this.value)">
-    <div class="pinned-grid">
-      <div class="start-item" onclick="openApp('chromium'); toggleStart()"><span>🌐</span>Chromium</div>
-      <div class="start-item" onclick="openApp('files'); toggleStart()"><span>📁</span>Files</div>
-      <div class="start-item" onclick="openApp('terminal'); toggleStart()"><span>💻</span>Terminal</div>
-      <div class="start-item" onclick="openApp('notepad'); toggleStart()"><span>📝</span>Notepad</div>
-      <div class="start-item" onclick="openApp('calc'); toggleStart()"><span>🧮</span>Calculator</div>
-      <div class="start-item" onclick="openApp('settings'); toggleStart()"><span>🎨</span>Wallpapers</div>
-    </div>
-  </div>
-
-  <!-- Taskbar Dock -->
-  <div class="taskbar">
-    <button class="dock-btn win-logo" onclick="toggleStart()">⊞</button>
-    <div class="divider"></div>
-    <button class="dock-btn" onclick="openApp('chromium')" title="Chromium">🌐</button>
-    <button class="dock-btn" onclick="openApp('files')" title="Files">📁</button>
-    <button class="dock-btn" onclick="openApp('terminal')" title="Terminal">💻</button>
-    <button class="dock-btn" onclick="openApp('notepad')" title="Notepad">📝</button>
-    <button class="dock-btn" onclick="openApp('calc')" title="Calculator">🧮</button>
-    <button class="dock-btn" onclick="openApp('settings')" title="Wallpapers">🎨</button>
-  </div>
-
-  <script src="app.js"></script>
-</body>
-</html>
